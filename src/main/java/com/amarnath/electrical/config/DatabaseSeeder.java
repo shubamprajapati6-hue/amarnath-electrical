@@ -35,8 +35,24 @@ public class DatabaseSeeder implements CommandLineRunner {
     @Autowired
     private TestimonialRepository testimonialRepository;
 
+    @Autowired
+    private javax.sql.DataSource dataSource;
+
     @Override
     public void run(String... args) throws Exception {
+        // Verify we are not connected to the 'sys' schema or an empty catalog
+        try (java.sql.Connection conn = dataSource.getConnection()) {
+            String catalog = conn.getCatalog();
+            if (catalog == null || catalog.trim().isEmpty() || "sys".equalsIgnoreCase(catalog)) {
+                System.err.println("=================================================================");
+                System.err.println(" ERROR: Connected to invalid database catalog: '" + catalog + "'");
+                System.err.println(" Please update SPRING_DATASOURCE_URL to include a database name.");
+                System.err.println("=================================================================");
+                throw new IllegalStateException("⚠️ CRITICAL: The application is connected to the default system database '" + catalog + "' or no database name was specified in SPRING_DATASOURCE_URL. Adjust your URL to point to a valid application database (e.g., /defaultdb or /test).");
+            }
+            System.out.println("[DatabaseSeeder] Connected successfully to database catalog: " + catalog);
+        }
+
         // 1. Seed/Update Default Admin
         String adminUsername = System.getenv("ADMIN_USERNAME");
         String adminPassword = System.getenv("ADMIN_PASSWORD");
