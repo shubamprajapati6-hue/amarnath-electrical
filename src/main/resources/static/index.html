@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amarnath Electrical - Professional Electrical Contracting & Maintenance</title>
+    <meta name="description" content="Amarnath Electrical provides premium electrical contracting and maintenance services for residential, commercial, hospital, industrial, and interior projects.">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="/css/style.css?v=2">
+</head>
+<body>
+
+    <!-- Floating Actions -->
+    <div class="floating-actions float-left">
+        <a href="tel:+918828637676" class="float-btn float-call" title="Call Now" id="btnFloatCall">
+            <i class="bi bi-telephone-fill"></i>
+        </a>
+    </div>
+    <div class="floating-actions float-right">
+        <a href="https://wa.me/918828637676?text=Hello%20Amarnath%20Electrical,%20I%20am%20interested%20in%20your%20services." target="_blank" class="float-btn float-whatsapp" title="WhatsApp Us" id="btnFloatWhatsApp">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html" id="navLogo">
+                <span class="fs-4 fw-bold text-white"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Amarnath Electrical</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-nav-quote" href="quote.html" id="navQuoteBtn">Request Free Quote</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 col-xl-7">
+                    <span class="section-tag" style="color: var(--gold-voltage)">High-Voltage Quality & Safety</span>
+                    <h1 class="hero-title">Professional Electrical <span>Contracting & Maintenance</span> Services</h1>
+                    <p class="hero-subtitle">Specialized in House Wiring, Interior Wiring, Hospital Wiring, Commercial Wiring, Industrial Wiring & Electrical Maintenance Solutions.</p>
+                    <div class="hero-btn-group d-flex flex-wrap gap-3">
+                        <a href="quote.html" class="btn btn-electric" id="heroQuoteBtn">Get Free Quote <i class="bi bi-arrow-right-short ms-1"></i></a>
+                        <a href="tel:+918828637676" class="btn btn-outline-electric" id="heroCallBtn"><i class="bi bi-telephone-fill me-2"></i>Call Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-voltage-line"></div>
+    </section>
+
+    <!-- Core Services Overview -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <span class="section-tag">Our Expertise</span>
+                <h2 class="section-title">Specialized Electrical Solutions</h2>
+                <p class="text-muted max-w-2xl mx-auto">Amarnath Electrical delivers master-level planning, wiring installation, panel routing, and maintenance for projects of all sizes.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card" id="cardResi">
+                        <div class="service-icon"><i class="bi bi-house-gear"></i></div>
+                        <h4>Residential</h4>
+                        <p class="text-muted mb-0">House & flat wiring, smart interior switchboard settings, ELCB / MCB safety breaker installations.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card" id="cardComm">
+                        <div class="service-icon"><i class="bi bi-building-gear"></i></div>
+                        <h4>Commercial</h4>
+                        <p class="text-muted mb-0">Structured office cable trays, safety breaker cabinets, lighting systems, computer workstation wiring.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card" id="cardHosp">
+                        <div class="service-icon"><i class="bi bi-hospital"></i></div>
+                        <h4>Hospital & Care</h4>
+                        <p class="text-muted mb-0">ICU safety switch boards, insulated emergency generator backup power grounding systems.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card" id="cardIndu">
+                        <div class="service-icon"><i class="bi bi-gear-wide-connected"></i></div>
+                        <h4>Industrial</h4>
+                        <p class="text-muted mb-0">Heavy 3-phase machinery connections, factory power lines, robust central control panel fittings.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="services.html" class="btn btn-outline-dark px-4 py-2 fw-semibold">Explore All Services <i class="bi bi-chevron-right ms-1"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us & Tech Stats -->
+    <section class="why-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="section-tag" style="color: var(--gold-voltage)">Engineered for Security</span>
+                    <h2 class="section-title text-white">Why Choose Amarnath Electrical?</h2>
+                    <p class="text-light-gray mb-4">With decades of collective experience, we have established a hard-earned reputation for electrical safety, timely execution, and impeccable project compliance.</p>
+                    
+                    <div class="why-item">
+                        <div class="why-icon"><i class="bi bi-shield-check"></i></div>
+                        <div>
+                            <h5>100% Strict Safety Compliance</h5>
+                            <p class="mb-0" style="color: #94A3B8 !important; opacity: 1 !important; font-weight: 400 !important;">All installations adhere to severe IS-codes and government safety compliance standards.</p>
+                        </div>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon"><i class="bi bi-people"></i></div>
+                        <div>
+                            <h5>Certified Engineers & Wiremen</h5>
+                            <p class="mb-0" style="color: #94A3B8 !important; opacity: 1 !important; font-weight: 400 !important;">Our team consists of government-licensed master supervisors and electrical technicians.</p>
+                        </div>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon"><i class="bi bi-alarm"></i></div>
+                        <div>
+                            <h5>24/7 Critical Breakdown Support</h5>
+                            <p class="mb-0" style="color: #94A3B8 !important; opacity: 1 !important; font-weight: 400 !important;">Prompt response squad for factories, hospitals, and critical housing societies.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <div class="stat-box">
+                                <div class="stat-number" data-count="15" data-plus="true">0</div>
+                                <div class="stat-label">Years Experience</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-box">
+                                <div class="stat-number" data-count="1200" data-plus="true">0</div>
+                                <div class="stat-label">Happy Customers</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-box">
+                                <div class="stat-number" data-count="450" data-plus="true">0</div>
+                                <div class="stat-label">Industrial Projects</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-box">
+                                <div class="stat-number" data-count="100" data-plus="true">0%</div>
+                                <div class="stat-label">Safety Record</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Testimonials (Asynchronous/Dynamic) -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <span class="section-tag">Client Reviews</span>
+                <h2 class="section-title">What Our Customers Say</h2>
+                <p class="text-muted max-w-xl mx-auto">We value long-term partnerships built on absolute trust and outstanding craftsmanship.</p>
+            </div>
+            
+            <!-- Dynamic Testimonials Container -->
+            <div class="row g-4" id="testimonialsContainer">
+                <div class="col-12 text-center py-4">
+                    <div class="spinner-border spinner-border-sm text-primary" role="status"></div> Loading testimonials...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead CTA Section -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2 class="display-5 fw-bold mb-3">Ready to Discuss Your Electrical Project?</h2>
+            <p class="fs-5 text-light-gray mb-4 max-w-xl mx-auto">Get absolute peace of mind with our licensed experts. We offer zero cost initial consultation and detailed blueprint reviews.</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="quote.html" class="btn btn-electric px-4 py-3 fw-bold fs-6 shadow">Get a Free Consultation</a>
+                <a href="contact.html" class="btn btn-outline-electric px-4 py-3 fw-bold fs-6">Contact Our Office</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer-top">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-logo">
+                        <h4 class="text-white fw-bold"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Amarnath Electrical</h4>
+                    </div>
+                    <p class="text-muted mt-3">We specialize in commercial, industrial, hospital, and residential electrical contracting, delivering safety and technical excellence for over 15 years.</p>
+                </div>
+                <div class="col-md-4 col-lg-2 ms-lg-auto">
+                    <h5 class="text-white mb-4">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="projects.html">Projects Gallery</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <h5 class="text-white mb-4">Our Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="services.html">House & Flat Wiring</a></li>
+                        <li><a href="services.html">Modular Switchboard installation</a></li>
+                        <li><a href="services.html">Office Structured Cable Routing</a></li>
+                        <li><a href="services.html">Hospital Emergency Systems</a></li>
+                        <li><a href="services.html">Industrial Control Panels</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <h5 class="text-white mb-4">Contact Office</h5>
+                    <div class="footer-contact-info">
+                        <i class="bi bi-geo-alt"></i>
+                        <div>Shiv Sena Galli, Janata Nagar, Bhayandar West - 401101, Maharashtra, India</div>
+                    </div>
+                    <div class="footer-contact-info">
+                        <i class="bi bi-telephone"></i>
+                        <div>+91 88286 37676</div>
+                    </div>
+                    <div class="footer-contact-info">
+                        <i class="bi bi-envelope"></i>
+                        <div>amarnathelectrical25@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="footer-bottom">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Amarnath Electrical. All Rights Reserved. | Managed by <a href="/login.html" class="text-muted text-decoration-none">Admin Panel</a></p>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle with Popper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Scripts -->
+    <script src="/js/main.js"></script>
+    
+    <!-- Testimonial Loader Logic -->
+    <script>
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const container = document.getElementById('testimonialsContainer');
+            
+            fetch('/api/testimonials')
+                .then(res => {
+                    if (!res.ok) throw new Error('API failed');
+                    return res.json();
+                })
+                .then(testimonials => {
+                    if (testimonials.length === 0) {
+                        container.innerHTML = '<div class="col-12 text-center py-4 text-muted"><p class="mb-0">No client reviews registered yet.</p></div>';
+                        return;
+                    }
+                    
+                    container.innerHTML = '';
+                    // Display up to 3 reviews on home
+                    const reviewsToShow = testimonials.slice(0, 3);
+                    reviewsToShow.forEach(r => {
+                        let starsHtml = '';
+                        for (let i = 0; i < r.stars; i++) starsHtml += '<i class="bi bi-star-fill"></i>';
+                        for (let i = r.stars; i < 5; i++) starsHtml += '<i class="bi bi-star"></i>';
+                        
+                        const initials = r.clientName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                        
+                        container.innerHTML += `
+                            <div class="col-md-6 col-lg-4">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-stars">${starsHtml}</div>
+                                    <p class="testimonial-quote">"${escapeHTML(r.content)}"</p>
+                                    <div class="testimonial-client">
+                                        <div class="client-avatar">${escapeHTML(initials)}</div>
+                                        <div>
+                                            <h6 class="mb-0">${escapeHTML(r.clientName)}</h6>
+                                            <small class="text-muted">${escapeHTML(r.role || 'Client')}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                })
+                .catch(err => {
+                    console.error('Failed to load testimonials:', err);
+                    container.innerHTML = '<div class="col-12 text-center py-4 text-muted"><p class="mb-0 font-italic">Failed to load client reviews.</p></div>';
+                });
+        });
+    </script>
+</body>
+</html>

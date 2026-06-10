@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Amarnath Electrical</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-container">
+
+    <div class="login-card shadow-lg border border-warning" style="border-width: 2px !important;">
+        <div class="text-center mb-4">
+            <span class="fs-1 text-warning"><i class="bi bi-lightning-charge-fill animate-pulse"></i></span>
+            <h3 class="fw-bold mt-2 text-navy-obsidian">Master Portal</h3>
+            <p class="text-muted small">Amarnath Electrical - Admin Panel</p>
+        </div>
+
+        <div id="loginAlert"></div>
+
+        <form id="loginForm">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-navy-steel"></i></span>
+                    <input type="text" class="form-control border-start-0 bg-light" id="username" placeholder="e.g. admin" required>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-key text-navy-steel"></i></span>
+                    <input type="password" class="form-control border-start-0 bg-light" id="password" placeholder="••••••••" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-submit w-100 py-3 font-semibold shadow" id="btnLoginSubmit"><i class="bi bi-shield-lock-fill me-2"></i>Authenticate Session</button>
+        </form>
+        
+        <div class="text-center mt-4">
+            <a href="index.html" class="small text-decoration-none text-muted"><i class="bi bi-arrow-left me-1"></i> Return to Homepage</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('/api/admin/check')
+                .then(response => {
+                    if (response.ok) {
+                        window.location.href = '/admin.html';
+                    }
+                });
+
+            const loginForm = document.getElementById('loginForm');
+            const alertBox = document.getElementById('loginAlert');
+            
+            loginForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                
+                const submitBtn = document.getElementById('btnLoginSubmit');
+                const origBtnText = submitBtn.innerHTML;
+                
+                const usernameVal = document.getElementById('username').value;
+                const passwordVal = document.getElementById('password').value;
+                
+                const params = new URLSearchParams();
+                params.append('username', usernameVal);
+                params.append('password', passwordVal);
+                
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Authenticating...';
+                alertBox.innerHTML = '';
+                
+                fetch('/api/csrf')
+                    .then(res => res.json())
+                    .then(csrfData => {
+                        return fetch('/api/admin/login', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                                'X-CSRF-TOKEN': csrfData.token
+                            },
+                            body: params
+                        });
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            return response.json();
+                        } else {
+                            throw new Error('Unauthorized');
+                        }
+                    })
+                .then(data => {
+                    alertBox.innerHTML = `
+                        <div class="alert alert-success border-0 shadow-sm" role="alert">
+                            ⚡ Session Authorized! Redirecting...
+                        </div>
+                    `;
+                    setTimeout(() => {
+                        window.location.href = '/admin.html';
+                    }, 800);
+                })
+                .catch(error => {
+                    console.error('Authentication failure:', error);
+                    alertBox.innerHTML = `
+                        <div class="alert alert-danger border-0 shadow-sm" role="alert">
+                            ⚠️ Invalid credentials. Access denied.
+                        </div>
+                    `;
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = origBtnText;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
